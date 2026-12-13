@@ -16,7 +16,7 @@ A 16x2 LCD shows what is going on at all times.
 
 | Part | ESP32 pin |
 | --- | --- |
-| MQ gas sensor (AO) | GPIO 35 |
+| MQ gas sensor (AO), through a voltage divider (5 V module → 3.3 V max) | GPIO 35 |
 | Active buzzer | GPIO 26 |
 | Push button (to GND, internal pull-up) | GPIO 27 |
 | RC522 RFID reader | SDA 5, SCK 18, MOSI 23, MISO 19, RST 4 (3.3 V only) |
@@ -31,6 +31,9 @@ A 16x2 LCD shows what is going on at all times.
 ![Full wiring diagram](docs/images/wiring-diagram.png)
 
 ## How the software works
+Gas safety: the alarm fires when a reading goes more than MARGIN above the clean-air baseline measured at startup, or above GAS_ABSOLUTE_MAX at any time, even during warm-up. Calibrate both for your sensor.
+
+Check-in rule: only the card that checked in can check out. Another allowed card shows "Room occupied".
 
 The program is split into eight FreeRTOS tasks. Safety gets the highest priorities, and the slow parts run on the other core so they can never delay the alarm.
 
